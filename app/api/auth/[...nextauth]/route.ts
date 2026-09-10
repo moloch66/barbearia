@@ -9,7 +9,8 @@ import { Adapter } from "next-auth/adapters"
 import { PrismaAdapter as PrismaAuthAdapter } from "@next-auth/prisma-adapter"
 
 export const authOptions: AuthOptions = {
-  adapter: PrismaAuthAdapter(db) as Adapter,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  adapter: PrismaAuthAdapter(db as any) as Adapter,
 
   providers: [
     GoogleProvider({
