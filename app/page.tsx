@@ -12,6 +12,7 @@ import Footer from "./_components/ui/footer"
 
 import BarbershopItem from "./_components/barbershop-item"
 import BookingItem from "./_components/booking-item"
+import LoginButton from "./_components/login-button"
 import Search from "./_components/search"
 
 // ==========================
@@ -210,6 +211,17 @@ export default async function Home() {
             />
           </div>
         </section>
+
+        {/* ========================== */}
+        {/* BOTÃO DE LOGIN */}
+        {/* (SÓ APARECE SE NÃO ESTIVER LOGADO) */}
+        {/* ========================== */}
+
+        {!session?.user && (
+          <section>
+            <LoginButton />
+          </section>
+        )}
 
         {/* ========================== */}
         {/* AGENDAMENTOS */}
