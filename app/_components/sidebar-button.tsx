@@ -6,6 +6,8 @@
 
 import Image from "next/image"
 import Link from "next/link"
+import { toast } from "sonner"
+import { useRouter } from "next/navigation"
 
 import {
   MenuIcon,
@@ -89,6 +91,7 @@ const quickSearchOptions: QuickSearchOption[] = [
 
 const SidebarButton = () => {
   const { data: session } = useSession()
+  const router = useRouter()
 
   // ==========================
   // LOGIN COM GOOGLE
@@ -107,6 +110,21 @@ const SidebarButton = () => {
   const handleLogoutClick = async () => {
     await signOut({
       callbackUrl: "/",
+    })
+  }
+
+  const handleBookingsClick = () => {
+    if (session?.user) {
+      router.push("/bookings")
+      return
+    }
+
+    toast("Conecte sua conta para ver sua agenda", {
+      description: "Entre com o Google para acessar seus agendamentos.",
+      action: {
+        label: "Conectar",
+        onClick: () => signIn("google", { callbackUrl: "/bookings" }),
+      },
     })
   }
 
@@ -235,15 +253,16 @@ const SidebarButton = () => {
 
             <SheetClose
               render={
-                <Link
-                  href="/bookings"
-                  className="hover:bg-accent hover:text-accent-foreground flex h-9 w-full items-center justify-start gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors"
+                <button
+                  type="button"
+                  onClick={handleBookingsClick}
+                  className="hover:bg-accent hover:text-accent-foreground focus-visible:ring-primary flex h-10 w-full items-center justify-start gap-3 rounded-md px-4 py-2 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
                 />
               }
             >
               <CalendarIcon size={18} />
 
-              <span>Agendamentos</span>
+              <span>Agenda</span>
             </SheetClose>
           </div>
 

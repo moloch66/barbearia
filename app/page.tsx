@@ -146,17 +146,17 @@ export default async function Home() {
 
       <Header />
 
-      <main className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-y-8 px-6 pb-24 md:grid-cols-12 md:gap-x-6 md:gap-y-8 md:px-8 md:py-10 md:pb-12">
+      <main className="mx-auto grid w-full max-w-7xl min-w-0 grid-cols-1 gap-y-8 px-5 pt-8 pb-24 md:grid-cols-12 md:gap-x-6 md:gap-y-10 md:px-8 md:py-10 md:pb-12">
         {/* ========================== */}
         {/* SAUDAÇÃO */}
         {/* ========================== */}
 
-        <section className="md:col-span-4 md:self-end">
-          <h2 className="text-xl font-bold md:text-3xl">
+        <section className="min-w-0 space-y-1 md:col-span-4 md:self-end">
+          <h2 className="text-xl leading-tight font-bold md:text-3xl">
             Olá, {session?.user?.name || "Cliente"}
           </h2>
 
-          <p className="text-sm text-gray-400 capitalize">
+          <p className="text-sm leading-relaxed text-gray-400 capitalize">
             {format(new Date(), "EEEE, dd 'de' MMMM", {
               locale: ptBR,
             })}
@@ -175,7 +175,7 @@ export default async function Home() {
         {/* BUSCA RÁPIDA */}
         {/* ========================== */}
 
-        <section className="flex gap-3 overflow-x-auto md:col-span-12 md:flex-wrap md:overflow-visible [&::-webkit-scrollbar]:hidden">
+        <section className="flex min-w-0 gap-3 overflow-x-auto md:col-span-12 md:flex-wrap md:overflow-visible [&::-webkit-scrollbar]:hidden">
           {quickSearchOptions.map((option) => (
             <Button
               key={option.title}
@@ -198,15 +198,15 @@ export default async function Home() {
         {/* BANNER */}
         {/* ========================== */}
 
-        <section className="md:col-span-12">
-          <div className="relative h-[150px] w-full overflow-hidden rounded-xl md:h-[220px]">
+        <section className="min-w-0 md:col-span-12">
+          <div className="relative -mx-5 h-[clamp(10rem,42vw,14rem)] w-[calc(100%+2.5rem)] overflow-hidden sm:mx-0 sm:w-full sm:rounded-xl">
             <Image
               src="/banner01.png"
               alt="Agende nos melhores com FSW Barber"
               fill
               priority
               sizes="100vw"
-              className="object-cover"
+              className="scale-[1.08] object-cover"
             />
             {!session?.user && (
               <div className="absolute inset-0 z-10 flex items-center justify-center p-4">
