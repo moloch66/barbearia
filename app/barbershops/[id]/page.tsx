@@ -61,12 +61,12 @@ const BarbershopPage = async ({ params }: BarbershopPageProps) => {
   }
 
   return (
-    <div>
+    <main className="mx-auto w-full max-w-7xl space-y-0 pb-24 md:pb-10">
       {/* ================================================= */}
       {/* BANNER DA BARBEARIA */}
       {/* ================================================= */}
 
-      <section className="relative h-[250px] w-full">
+      <section className="relative h-[250px] w-full overflow-hidden md:mt-8 md:h-[360px] md:rounded-2xl">
         <Image
           src={barbershop.imageUrl}
           alt={barbershop.name}
@@ -98,7 +98,7 @@ const BarbershopPage = async ({ params }: BarbershopPageProps) => {
       {/* INFORMAÇÕES DA BARBEARIA */}
       {/* ================================================= */}
 
-      <section className="space-y-3 border-b p-5">
+      <section className="space-y-3 border-b p-5 md:p-8">
         <h1 className="text-2xl font-bold">{barbershop.name}</h1>
 
         {/* Endereço */}
@@ -122,7 +122,7 @@ const BarbershopPage = async ({ params }: BarbershopPageProps) => {
       {/* SOBRE A BARBEARIA */}
       {/* ================================================= */}
 
-      <section className="space-y-3 border-b p-5">
+      <section className="space-y-3 border-b p-5 md:p-8">
         <h2 className="text-xs font-bold text-gray-400 uppercase">Sobre nós</h2>
 
         <p className="text-justify text-sm leading-6 text-gray-300">
@@ -134,10 +134,10 @@ const BarbershopPage = async ({ params }: BarbershopPageProps) => {
       {/* SERVIÇOS */}
       {/* ================================================= */}
 
-      <section className="space-y-3 border-b p-5">
+      <section className="space-y-3 border-b p-5 md:p-8">
         <h2 className="text-xs font-bold text-gray-400 uppercase">Serviços</h2>
 
-        <div className="space-y-3">
+        <div className="grid gap-3 md:grid-cols-2 md:gap-5">
           {barbershop.services.map((service) => (
             <ServiceItem
               key={service.id}
@@ -155,14 +155,14 @@ const BarbershopPage = async ({ params }: BarbershopPageProps) => {
       {/* CONTATO */}
       {/* ================================================= */}
 
-      <section className="space-y-3 p-5">
+      <section className="space-y-3 p-5 md:p-8">
         <h2 className="text-xs font-bold text-gray-400 uppercase">Contato</h2>
 
         {barbershop.phones.map((phone, index) => (
           <PhoneItem key={`${phone}-${index}`} phone={phone} />
         ))}
       </section>
-    </div>
+    </main>
   )
 }
 

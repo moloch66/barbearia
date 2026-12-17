@@ -46,8 +46,8 @@ const BookingsPage = async () => {
     <div>
       <Header />
 
-      <main className="space-y-6 p-5 pb-24">
-        <h1 className="text-xl font-bold">Agendamentos</h1>
+      <main className="mx-auto w-full max-w-7xl space-y-6 p-5 pb-24 md:space-y-10 md:px-8 md:py-10 md:pb-10">
+        <h1 className="text-xl font-bold md:text-3xl">Agendamentos</h1>
 
         {/* CONFIRMADOS */}
         <section className="space-y-3">
@@ -60,7 +60,7 @@ const BookingsPage = async () => {
               Nenhum agendamento confirmado.
             </p>
           ) : (
-            <div className="space-y-3">
+            <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
               {confirmedBookings.map((booking) => (
                 <BookingItem
                   key={booking.id}
@@ -88,7 +88,7 @@ const BookingsPage = async () => {
               Nenhum agendamento finalizado.
             </p>
           ) : (
-            <div className="space-y-3">
+            <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
               {finishedBookings.map((booking) => (
                 <BookingItem
                   key={booking.id}

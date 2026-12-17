@@ -39,25 +39,29 @@ const BarbershopsPage = async ({ searchParams }: BarbershopsPageProps) => {
     <div>
       <Header />
 
-      <div className="my-6 px-5">
-        <Search />
-      </div>
-
-      <div className="px-5">
-        <h2 className="mb-3 text-xs font-bold text-gray-400 uppercase">
-          {search ? `Resultados para "${search}"` : "Barbearias"}
-        </h2>
-
-        {barbershops.length === 0 && (
-          <p className="text-sm text-gray-400">Nenhuma barbearia encontrada.</p>
-        )}
-
-        <div className="grid grid-cols-2 gap-3">
-          {barbershops.map((barbershop) => (
-            <BarbershopItem key={barbershop.id} barbershop={barbershop} />
-          ))}
+      <main className="mx-auto w-full max-w-7xl px-5 pb-24 md:px-8 md:py-10 md:pb-10">
+        <div className="my-6 md:my-0 md:mb-8 md:max-w-2xl">
+          <Search />
         </div>
-      </div>
+
+        <section>
+          <h2 className="mb-3 text-xs font-bold text-gray-400 uppercase md:text-sm">
+            {search ? `Resultados para "${search}"` : "Barbearias"}
+          </h2>
+
+          {barbershops.length === 0 && (
+            <p className="text-sm text-gray-400">
+              Nenhuma barbearia encontrada.
+            </p>
+          )}
+
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 xl:grid-cols-4">
+            {barbershops.map((barbershop) => (
+              <BarbershopItem key={barbershop.id} barbershop={barbershop} />
+            ))}
+          </div>
+        </section>
+      </main>
     </div>
   )
 }

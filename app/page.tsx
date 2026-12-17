@@ -4,7 +4,6 @@
 
 import Header from "@/app/_components/ui/header"
 import { Button } from "./_components/ui/button"
-import Footer from "./_components/ui/footer"
 
 // ==========================
 // COMPONENTES
@@ -147,13 +146,13 @@ export default async function Home() {
 
       <Header />
 
-      <main className="space-y-6 p-5 pb-24">
+      <main className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-y-6 px-5 pb-24 md:grid-cols-12 md:gap-x-6 md:gap-y-8 md:px-8 md:py-10 md:pb-12">
         {/* ========================== */}
         {/* SAUDAÇÃO */}
         {/* ========================== */}
 
-        <section>
-          <h2 className="text-xl font-bold">
+        <section className="md:col-span-4 md:self-end">
+          <h2 className="text-xl font-bold md:text-3xl">
             Olá, {session?.user?.name || "Cliente"}
           </h2>
 
@@ -168,7 +167,7 @@ export default async function Home() {
         {/* CAMPO DE BUSCA */}
         {/* ========================== */}
 
-        <div>
+        <div className="md:col-span-8 md:self-end">
           <Search />
         </div>
 
@@ -176,7 +175,7 @@ export default async function Home() {
         {/* BUSCA RÁPIDA */}
         {/* ========================== */}
 
-        <section className="flex gap-3 overflow-x-auto [&::-webkit-scrollbar]:hidden">
+        <section className="flex gap-3 overflow-x-auto md:col-span-12 md:flex-wrap md:overflow-visible [&::-webkit-scrollbar]:hidden">
           {quickSearchOptions.map((option) => (
             <Button
               key={option.title}
@@ -199,8 +198,8 @@ export default async function Home() {
         {/* BANNER */}
         {/* ========================== */}
 
-        <section>
-          <div className="relative h-[150px] w-full overflow-hidden rounded-xl">
+        <section className="md:col-span-12">
+          <div className="relative h-[150px] w-full overflow-hidden rounded-xl md:h-[220px]">
             <Image
               src="/banner01.png"
               alt="Agende nos melhores com FSW Barber"
@@ -218,7 +217,7 @@ export default async function Home() {
         {/* ========================== */}
 
         {!session?.user && (
-          <section>
+          <section className="md:col-span-12">
             <LoginButton />
           </section>
         )}
@@ -228,8 +227,8 @@ export default async function Home() {
         {/* ========================== */}
 
         {session?.user && bookings.length > 0 && (
-          <section className="min-w-0">
-            <h2 className="mb-3 text-xs font-bold text-gray-400 uppercase">
+          <section className="min-w-0 md:col-span-12">
+            <h2 className="mb-3 text-xs font-bold text-gray-400 uppercase md:text-sm">
               Agendamentos
             </h2>
 
@@ -237,11 +236,11 @@ export default async function Home() {
             {/* CARDS DOS AGENDAMENTOS */}
             {/* ========================== */}
 
-            <div className="flex w-full [scrollbar-width:none] gap-2 overflow-x-auto pb-1 [&::-webkit-scrollbar]:hidden">
+            <div className="flex w-full [scrollbar-width:none] gap-2 overflow-x-auto pb-1 md:grid md:grid-cols-2 md:overflow-visible xl:grid-cols-3 [&::-webkit-scrollbar]:hidden">
               {bookings.map((booking) => (
                 <div
                   key={booking.id}
-                  className="w-[180px] min-w-[180px] shrink-0"
+                  className="w-[180px] min-w-[180px] shrink-0 md:w-full md:min-w-0"
                 >
                   <BookingItem
                     booking={{
@@ -262,12 +261,12 @@ export default async function Home() {
         {/* RECOMENDADOS */}
         {/* ========================== */}
 
-        <section>
-          <h2 className="mb-3 text-xs font-bold text-gray-400 uppercase">
+        <section className="min-w-0 md:col-span-12">
+          <h2 className="mb-3 text-xs font-bold text-gray-400 uppercase md:text-sm">
             Recomendados
           </h2>
 
-          <div className="flex [scrollbar-width:none] gap-3 overflow-x-auto pb-2 [&::-webkit-scrollbar]:hidden">
+          <div className="flex [scrollbar-width:none] gap-3 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:overflow-visible xl:grid-cols-4 [&::-webkit-scrollbar]:hidden">
             {barbershops.map((barbershop) => (
               <BarbershopItem key={barbershop.id} barbershop={barbershop} />
             ))}
@@ -278,24 +277,18 @@ export default async function Home() {
         {/* POPULARES */}
         {/* ========================== */}
 
-        <section>
-          <h2 className="mb-3 text-xs font-bold text-gray-400 uppercase">
+        <section className="min-w-0 md:col-span-12">
+          <h2 className="mb-3 text-xs font-bold text-gray-400 uppercase md:text-sm">
             Populares
           </h2>
 
-          <div className="flex [scrollbar-width:none] gap-3 overflow-x-auto pb-2 [&::-webkit-scrollbar]:hidden">
+          <div className="flex [scrollbar-width:none] gap-3 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:overflow-visible xl:grid-cols-4 [&::-webkit-scrollbar]:hidden">
             {popularBarbershop.map((barbershop) => (
               <BarbershopItem key={barbershop.id} barbershop={barbershop} />
             ))}
           </div>
         </section>
       </main>
-
-      {/* ========================== */}
-      {/* RODAPÉ */}
-      {/* ========================== */}
-
-      <Footer />
     </div>
   )
 }

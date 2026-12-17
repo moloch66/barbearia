@@ -36,7 +36,7 @@ export default function RootLayout({
             já que ele precisa fornecer o contexto de sessão pra qualquer componente filho que use hooks
             do next-auth, como o botão de login/avatar */}
         <AuthProvider>
-          <main className="pb-16">{children}</main>
+          <main className="pb-16 md:pb-0">{children}</main>
 
           <Toaster />
           <Footer />

@@ -118,25 +118,25 @@ const BookingItem = ({ booking, finished = false }: BookingItemProps) => {
         {/* CARD */}
         <Card
           onClick={() => setOpen(true)}
-          className={`h-[105px] w-full cursor-pointer overflow-hidden rounded-xl border border-zinc-800 bg-[#191a1e] transition-colors hover:border-zinc-700 ${
+          className={`h-[105px] w-full cursor-pointer overflow-hidden rounded-xl border border-zinc-800 bg-[#191a1e] transition-colors hover:border-zinc-700 md:h-[132px] ${
             finished ? "opacity-70" : ""
           }`}
         >
           <CardContent className="flex h-full w-full p-0">
-            <div className="flex min-w-0 flex-1 flex-col justify-center gap-1 px-3">
+            <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5 px-3 md:gap-2 md:px-5">
               <Badge
-                className="w-fit px-2 py-0 text-[9px] leading-4"
+                className="w-fit px-2 py-0 text-[9px] leading-4 md:text-[11px]"
                 variant={finished ? "secondary" : "default"}
               >
                 {statusText}
               </Badge>
 
-              <h3 className="truncate text-[12px] leading-4 font-semibold">
+              <h3 className="truncate text-[12px] leading-4 font-semibold md:text-base">
                 {booking.service.name}
               </h3>
 
               <div className="flex min-w-0 items-center gap-1.5">
-                <Avatar className="h-6 w-6 shrink-0">
+                <Avatar className="h-6 w-6 shrink-0 md:h-8 md:w-8">
                   <AvatarImage
                     src={booking.service.imageUrl}
                     alt={booking.service.name}
@@ -147,18 +147,22 @@ const BookingItem = ({ booking, finished = false }: BookingItemProps) => {
                   </AvatarFallback>
                 </Avatar>
 
-                <p className="truncate text-[9px] text-gray-400">
+                <p className="truncate text-[9px] text-gray-400 md:text-xs">
                   {barbershopName}
                 </p>
               </div>
             </div>
 
-            <div className="flex w-[48px] shrink-0 flex-col items-center justify-center border-l border-zinc-800 px-1">
-              <p className="text-[8px] text-gray-400 capitalize">{month}</p>
+            <div className="flex w-[48px] shrink-0 flex-col items-center justify-center border-l border-zinc-800 px-1 md:w-[72px]">
+              <p className="text-[8px] text-gray-400 capitalize md:text-[10px]">
+                {month}
+              </p>
 
-              <p className="text-xl leading-none font-semibold">{day}</p>
+              <p className="text-xl leading-none font-semibold md:text-2xl">
+                {day}
+              </p>
 
-              <p className="mt-1 text-[9px]">{time}</p>
+              <p className="mt-1 text-[9px] md:text-[11px]">{time}</p>
             </div>
           </CardContent>
         </Card>

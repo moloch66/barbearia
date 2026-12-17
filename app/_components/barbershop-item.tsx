@@ -12,13 +12,13 @@ interface BarbershopItemProps {
 
 const BarbershopItem = ({ barbershop }: BarbershopItemProps) => {
   return (
-    <Card className="w-[159px] min-w-[159px] shrink-0 gap-0 overflow-hidden rounded-md py-0">
+    <Card className="w-[159px] min-w-[159px] shrink-0 gap-0 overflow-hidden rounded-lg py-0 md:w-full md:min-w-0">
       <CardContent className="p-0">
         {/* Imagem encostada no topo e nas laterais */}
-        <div className="relative h-[159px] w-full">
+        <div className="relative h-[159px] w-full md:h-48">
           <Image
             fill
-            sizes="159px"
+            sizes="(min-width: 1280px) 280px, (min-width: 768px) 30vw, 159px"
             src={barbershop.imageUrl}
             alt={barbershop.name}
             className="object-cover"
@@ -31,18 +31,18 @@ const BarbershopItem = ({ barbershop }: BarbershopItemProps) => {
         </div>
 
         {/* Informações abaixo da imagem */}
-        <div className="flex flex-col gap-2 p-2">
+        <div className="flex flex-col gap-2 p-2 md:gap-3 md:p-4">
           <div>
-            <h3 className="truncate text-sm font-semibold">
+            <h3 className="truncate text-sm font-semibold md:text-base">
               {barbershop.name}
             </h3>
 
-            <p className="line-clamp-2 text-xs text-gray-400">
+            <p className="line-clamp-2 text-xs text-gray-400 md:text-sm">
               {barbershop.adress}
             </p>
           </div>
 
-          <Button className="w-full" variant="secondary">
+          <Button className="w-full md:h-10" variant="secondary">
             <Link href={`/barbershops/${barbershop.id}`}>Reservar</Link>
           </Button>
         </div>
