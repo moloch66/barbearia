@@ -147,3 +147,99 @@
     @apply bg-background text-foreground h-full;
   }
 }
+
+@keyframes portfolio-float-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1deg);
+  }
+  25% {
+    transform: translate3d(3px, -5px, 0) rotate(0.5deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(1deg);
+  }
+  75% {
+    transform: translate3d(-3px, -4px, 0) rotate(-0.5deg);
+  }
+}
+
+.portfolio-float {
+  position: fixed;
+  z-index: 45;
+  bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+  left: max(1rem, env(safe-area-inset-left, 0px));
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.85rem 0.55rem 0.6rem;
+  border: 1px solid rgb(200 245 96 / 28%);
+  border-radius: 9999px;
+  background: linear-gradient(120deg, rgb(22 25 25 / 96%), rgb(13 15 16 / 94%));
+  color: #f4f5f0;
+  font-size: 0.78rem;
+  font-weight: 550;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  box-shadow:
+    0 8px 26px rgb(0 0 0 / 38%),
+    0 0 16px rgb(200 245 96 / 9%);
+  backdrop-filter: blur(12px);
+  animation: portfolio-float-drift 9s ease-in-out infinite;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.portfolio-float__icon {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #c8f560;
+  color: #15180f;
+  box-shadow: 0 0 15px rgb(200 245 96 / 32%);
+}
+
+.portfolio-float__arrow {
+  flex: 0 0 auto;
+  color: #c8f560;
+  transition: transform 180ms ease;
+}
+
+.portfolio-float:hover,
+.portfolio-float:focus-visible {
+  border-color: rgb(200 245 96 / 72%);
+  background: linear-gradient(120deg, rgb(29 34 25 / 98%), rgb(14 17 15 / 97%));
+  color: #fff;
+  box-shadow:
+    0 10px 32px rgb(0 0 0 / 48%),
+    0 0 24px rgb(200 245 96 / 23%);
+  animation-play-state: paused;
+}
+
+.portfolio-float:hover .portfolio-float__arrow,
+.portfolio-float:focus-visible .portfolio-float__arrow {
+  transform: translate(2px, -2px);
+}
+
+@media (min-width: 768px) {
+  .portfolio-float {
+    bottom: 1.5rem;
+    left: max(1.5rem, env(safe-area-inset-left, 0px));
+    font-size: 0.82rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-float {
+    animation: none;
+    transition: none;
+  }
+}

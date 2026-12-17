@@ -4,6 +4,7 @@ import "./globals.css"
 
 import { Toaster } from "@/app/_components/ui/sonner"
 import Footer from "@/app/_components/ui/footer"
+import PortfolioFloat from "@/app/_components/portfolio-float"
 import AuthProvider from "./_providers/auth"
 
 const geistSans = Geist({
@@ -39,6 +40,7 @@ export default function RootLayout({
           <main className="pb-16 md:pb-0">{children}</main>
 
           <Toaster />
+          <PortfolioFloat />
           <Footer />
         </AuthProvider>
       </body>
