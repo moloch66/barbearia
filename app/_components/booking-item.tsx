@@ -123,7 +123,7 @@ const BookingItem = ({ booking, finished = false }: BookingItemProps) => {
           }`}
         >
           <CardContent className="flex h-full w-full p-0">
-            <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5 px-3 md:gap-2 md:px-5">
+            <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5 px-4 md:gap-2 md:px-5">
               <Badge
                 className="w-fit px-2 py-0 text-[9px] leading-4 md:text-[11px]"
                 variant={finished ? "secondary" : "default"}

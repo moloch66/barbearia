@@ -39,8 +39,8 @@ const BarbershopsPage = async ({ searchParams }: BarbershopsPageProps) => {
     <div>
       <Header />
 
-      <main className="mx-auto w-full max-w-7xl px-5 pb-24 md:px-8 md:py-10 md:pb-10">
-        <div className="my-6 md:my-0 md:mb-8 md:max-w-2xl">
+      <main className="mx-auto w-full max-w-7xl px-6 pb-24 md:px-8 md:py-10 md:pb-10">
+        <div className="my-8 md:my-0 md:mb-8 md:max-w-2xl">
           <Search />
         </div>
 
@@ -55,7 +55,7 @@ const BarbershopsPage = async ({ searchParams }: BarbershopsPageProps) => {
             </p>
           )}
 
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 xl:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-5 xl:grid-cols-4">
             {barbershops.map((barbershop) => (
               <BarbershopItem key={barbershop.id} barbershop={barbershop} />
             ))}

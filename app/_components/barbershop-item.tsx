@@ -31,7 +31,7 @@ const BarbershopItem = ({ barbershop }: BarbershopItemProps) => {
         </div>
 
         {/* Informações abaixo da imagem */}
-        <div className="flex flex-col gap-2 p-2 md:gap-3 md:p-4">
+        <div className="flex flex-col gap-3 p-3 md:gap-3 md:p-4">
           <div>
             <h3 className="truncate text-sm font-semibold md:text-base">
               {barbershop.name}

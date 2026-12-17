@@ -46,11 +46,11 @@ const BookingsPage = async () => {
     <div>
       <Header />
 
-      <main className="mx-auto w-full max-w-7xl space-y-6 p-5 pb-24 md:space-y-10 md:px-8 md:py-10 md:pb-10">
+      <main className="mx-auto w-full max-w-7xl space-y-8 p-6 pb-24 md:space-y-10 md:px-8 md:py-10 md:pb-10">
         <h1 className="text-xl font-bold md:text-3xl">Agendamentos</h1>
 
         {/* CONFIRMADOS */}
-        <section className="space-y-3">
+        <section className="space-y-4">
           <h2 className="text-xs font-bold text-gray-400 uppercase">
             Confirmados
           </h2>
@@ -78,7 +78,7 @@ const BookingsPage = async () => {
         </section>
 
         {/* FINALIZADOS */}
-        <section className="space-y-3">
+        <section className="space-y-4">
           <h2 className="text-xs font-bold text-gray-400 uppercase">
             Finalizados
           </h2>

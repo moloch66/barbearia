@@ -146,7 +146,7 @@ export default async function Home() {
 
       <Header />
 
-      <main className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-y-6 px-5 pb-24 md:grid-cols-12 md:gap-x-6 md:gap-y-8 md:px-8 md:py-10 md:pb-12">
+      <main className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-y-8 px-6 pb-24 md:grid-cols-12 md:gap-x-6 md:gap-y-8 md:px-8 md:py-10 md:pb-12">
         {/* ========================== */}
         {/* SAUDAÇÃO */}
         {/* ========================== */}

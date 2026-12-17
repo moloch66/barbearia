@@ -291,7 +291,7 @@ const ServiceItem = ({ service, barbershop }: ServiceItemProps) => {
 
   return (
     <Card>
-      <CardContent className="flex items-center gap-3 p-3">
+      <CardContent className="flex items-center gap-4 p-4">
         <div className="relative h-[110px] w-[110px] shrink-0 overflow-hidden rounded-xl">
           <Image
             src={service.imageUrl}
