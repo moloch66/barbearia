@@ -208,19 +208,13 @@ export default async function Home() {
               sizes="100vw"
               className="object-cover"
             />
+            {!session?.user && (
+              <div className="absolute inset-0 z-10 flex items-center justify-center p-4">
+                <LoginButton />
+              </div>
+            )}
           </div>
         </section>
-
-        {/* ========================== */}
-        {/* BOTÃO DE LOGIN */}
-        {/* (SÓ APARECE SE NÃO ESTIVER LOGADO) */}
-        {/* ========================== */}
-
-        {!session?.user && (
-          <section className="md:col-span-12">
-            <LoginButton />
-          </section>
-        )}
 
         {/* ========================== */}
         {/* AGENDAMENTOS */}
